@@ -1,0 +1,14 @@
+# 示例本地规则：SID 使用 1000000 以上的私有号段，避免与官方规则冲突
+# 复制到 <Snort目录>\rules\local.rules
+
+# 任何 ICMP 报文（ping 一下网关即可触发）
+alert icmp any any -> any any (msg:"[LOCAL] ICMP ping detected"; sid:1000001; rev:1;)
+
+# 内网发起的 SSH 连接尝试
+alert tcp $HOME_NET any -> $EXTERNAL_NET 22 (msg:"[LOCAL] SSH 连接尝试"; sid:1000002; rev:1;)
+
+# 非 443/80 的明文出网（用于观察异常外联）
+alert tcp $HOME_NET any -> $EXTERNAL_NET ![80,443] (msg:"[LOCAL] 非 Web 端口出网"; sid:1000003; rev:1;)
+
+# 明文 HTTP GET 请求特征（便于演示内容匹配）
+alert tcp $EXTERNAL_NET 80 -> $HOME_NET any (msg:"[LOCAL] 明文 HTTP 响应"; content:"HTTP/1."; sid:1000004; rev:1;)

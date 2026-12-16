@@ -1,0 +1,29 @@
+# 编译中间文件
+bin/
+obj/
+dist/
+*.pdb
+*.obj
+*.exe.bak
+
+# 构建时需要的第三方二进制（许可证不允许再分发，请自备）
+src/assets/
+assets/
+
+# 运行时生成
+设置.ini
+*.log
+alert.ids
+alert-*.ids
+*.csv
+
+# 编辑器 / 系统
+.vs/
+.idea/
+*.user
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 说明：仓库根目录的 SnortChsPanel.exe 是有意包含的成品，
+# 因此这里不排除 *.exe。

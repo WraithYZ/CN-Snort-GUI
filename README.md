@@ -61,6 +61,8 @@ Get-FileHash .\SnortChsPanel.exe -Algorithm SHA256
 - **依赖检测**：启动时检查 .NET / Npcap / Snort，缺失时顶部提示栏引导安装
 - **报错中文化**：14 类常见启动错误翻译成单句中文
 
+## 界面预览
+
 ### 环境自检
 
 ![环境自检](docs/images/screenshot-envcheck.png)
